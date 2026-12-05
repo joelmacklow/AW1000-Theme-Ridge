@@ -270,14 +270,18 @@
 	box-shadow: none;
 }
 
-.ridge :is(.cbi-button-apply, .cbi-button-save, .cbi-button-positive) {
+/* Bootstrap gives Save a light background after Apply or a negative action.
+   Override that sibling rule while keeping the standalone button variants. */
+.ridge :is(.cbi-button-apply, .cbi-button-save, .cbi-button-positive),
+.ridge .cbi-page-actions :is(.cbi-button-apply, .cbi-button-negative) + .cbi-button-save {
 	--on-color: #fff;
 	background: var(--primary-color-medium);
 	border-color: var(--primary-color-medium);
 	color: #fff;
 }
 
-.ridge :is(.cbi-button-apply, .cbi-button-save, .cbi-button-positive):enabled:hover {
+.ridge :is(.cbi-button-apply, .cbi-button-save, .cbi-button-positive):enabled:hover,
+.ridge .cbi-page-actions :is(.cbi-button-apply, .cbi-button-negative) + .cbi-button-save:enabled:hover {
 	background: var(--primary-color-low);
 	border-color: var(--primary-color-low);
 	color: #fff;

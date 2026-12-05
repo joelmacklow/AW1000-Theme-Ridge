@@ -4,16 +4,16 @@ Ridge is a light dashboard theme for the Arcadyan AW1000. It uses a collapsible 
 
 ## Install on NoobWRT
 
-Download the [prebuilt APK](luci-theme-ridge-1.0.0-r3.apk) and copy it to the router. Use your router's address in place of `192.168.1.1`.
+Download the [prebuilt APK](luci-theme-ridge-1.0.0-r4.apk) and copy it to the router. Use your router's address in place of `192.168.1.1`.
 
 ```sh
-scp -O luci-theme-ridge-1.0.0-r3.apk root@192.168.1.1:/tmp/
+scp -O luci-theme-ridge-1.0.0-r4.apk root@192.168.1.1:/tmp/
 ```
 
 On the router, install the unsigned local package.
 
 ```sh
-apk add --allow-untrusted /tmp/luci-theme-ridge-1.0.0-r3.apk
+apk add --allow-untrusted /tmp/luci-theme-ridge-1.0.0-r4.apk
 ```
 
 In LuCI, go to **System → System → Language and Style**, choose **Ridge** under **Design**, then **Save & Apply**. You can select **NoobWrt** in the same menu to switch back. To switch back from SSH, run:

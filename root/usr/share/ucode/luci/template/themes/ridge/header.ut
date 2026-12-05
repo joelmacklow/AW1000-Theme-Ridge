@@ -23,7 +23,7 @@
 		<meta name="darkreader-lock">
 		<link rel="stylesheet" href="/luci-static/bootstrap/cascade.css">
 		<link rel="stylesheet" media="(max-width: 854px)" href="/luci-static/bootstrap/mobile.css">
-		<link rel="stylesheet" href="{{ media }}/ridge.css?v=3">
+		<link rel="stylesheet" href="{{ media }}/ridge.css?v=5">
 		<link rel="icon" href="{{ media }}/ridge.svg" sizes="any">
 		{% if (node?.css): %}
 		<link rel="stylesheet" href="{{ resource }}/{{ node.css }}">
