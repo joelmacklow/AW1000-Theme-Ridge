@@ -56,6 +56,7 @@
 		</aside>
 		<div class="ridge-workspace">
 			<main id="maincontent" class="container" tabindex="-1">
+			<div id="ridge-menu-status" role="status"></div>
 			{% if (getuid() == 0 && getspnam('root')?.pwdp === ''): %}
 				<div class="alert-message warning">
 					<h4>{{ _('No password set!') }}</h4>

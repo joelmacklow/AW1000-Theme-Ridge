@@ -10,7 +10,7 @@ fi
 apk_tool="$(realpath "$1")"
 project_dir="$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)"
 package=luci-theme-ridge
-version=1.0.0-r4
+version=1.0.0-r5
 
 cd "$project_dir"
 mkdir -p dist

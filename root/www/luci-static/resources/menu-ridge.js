@@ -18,9 +18,23 @@ const groupIcons = new Map([
 return baseclass.extend({
 	__init__() {
 		ui.menu.load().then(tree => this.render(tree)).catch(error => {
-			document.querySelector('#topmenu').replaceChildren(
-				E('li', {}, [ _('Could not load navigation.') ])
-			);
+			const status = document.querySelector('#ridge-menu-status');
+
+			if (status)
+				status.replaceChildren(
+					E('div', { 'class': 'alert-message error' }, [
+						E('p', {}, [
+							_('Could not load navigation.'),
+							' ',
+							E('button', {
+								'class': 'btn',
+								'type': 'button',
+								'onclick': () => location.reload()
+							}, [ _('Reload page') ])
+						])
+					])
+				);
+
 			console.error(error);
 		});
 	},
@@ -45,7 +59,7 @@ return baseclass.extend({
 		nav.replaceChildren(...ui.menu.getChildren(currentMode).map(group =>
 			this.renderGroup(group, currentMode.name, path)
 		));
-		this.renderTabs(currentMode, path);
+		this.renderTabs(tree, L.env.dispatchpath);
 
 		const toggle = document.querySelector('#ridge-toggle');
 		const sidebar = document.querySelector('#ridge-nav');
@@ -106,19 +120,19 @@ return baseclass.extend({
 		return E('li', {}, [ details ]);
 	},
 
-	renderTabs(mode, path) {
+	renderTabs(tree, path) {
 		const container = document.querySelector('#tabmenu');
-		let node = mode;
-		const segments = [ mode.name ];
+		let node = tree;
+		const segments = [];
 
-		for (const segment of path.slice(1, 3)) {
-			node = ui.menu.getChildren(node).find(child => child.name === segment);
+		for (const segment of path.slice(0, 3)) {
+			node = node.children?.[segment];
 			if (!node)
 				return;
 			segments.push(segment);
 		}
 
-		if (segments.length < 3 || path[0] !== mode.name)
+		if (segments.length < 3)
 			return;
 
 		while (node) {

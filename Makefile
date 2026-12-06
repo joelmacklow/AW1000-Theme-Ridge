@@ -4,7 +4,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-theme-ridge
 PKG_VERSION:=1.0.0
-PKG_RELEASE:=4
+PKG_RELEASE:=5
 PKG_LICENSE:=Apache-2.0 AND OFL-1.1 AND ISC AND MIT
 PKG_LICENSE_FILES:=LICENSE root/www/luci-static/ridge/OFL.txt \
 	root/usr/share/licenses/luci-theme-ridge/NOTICE \
